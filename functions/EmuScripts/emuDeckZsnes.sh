@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 ZSNES_emuName="zsnes"
 ZSNES_emuPath="$emusFolder/zsnes/SUPERZSNES"
 ZSNES_configPath="${XDG_CONFIG_HOME:-$HOME/.config}/unity3d/ZEMU Software Inc_/SUPERZSNES"
