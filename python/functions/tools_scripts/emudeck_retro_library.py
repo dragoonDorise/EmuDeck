@@ -325,7 +325,7 @@ def rl_download_achievements():
             link.symlink_to(target, target_is_directory=True)
 
         zip_path = achievements_dir / "achievements.zip"
-        url = "https://artwork.emudeck.com/achievements/achievements.zip"
+        url = "https://f005.backblazeb2.com/file/rift-frontend/achievements/achievements.zip"
         resp = requests.get(url, timeout=30)
         resp.raise_for_status()
         zip_path.write_bytes(resp.content)
@@ -354,7 +354,7 @@ def rl_download_data() -> None:
 
         # 5) Descargar ZIP
         zip_path = data_dir / "data.zip"
-        url = "https://artwork.emudeck.com/data/data.zip"
+        url = "https://f005.backblazeb2.com/file/rift-frontend/data/data.zip"
         resp = requests.get(url, timeout=30)
         resp.raise_for_status()
         zip_path.write_bytes(resp.content)
@@ -397,7 +397,7 @@ def rl_download_assets() -> None:
     # 5) Descargar los tres zips si no existen
     _download_and_extract(
         "default",
-        "https://artwork.emudeck.com/assets/default.zip",
+        "https://f005.backblazeb2.com/file/rift-frontend/assets/default.zip",
         default_dir
     )
     _download_and_extract(
@@ -414,11 +414,11 @@ def rl_download_assets() -> None:
     # 6) Descargar imágenes puntuales (siempre)
     # extras = [
     #     ("default/backgrounds/store.jpg",
-    #      "https://artwork.emudeck.com/assets/default/backgrounds/store.jpg"),
+    #      "https://f005.backblazeb2.com/file/rift-frontend/assets/default/backgrounds/store.jpg"),
     #     ("default/carousel-icons/store.jpg",
-    #      "https://artwork.emudeck.com/assets/default/carousel-icons/store.jpg"),
+    #      "https://f005.backblazeb2.com/file/rift-frontend/assets/default/carousel-icons/store.jpg"),
     #     ("default/logo/store.png",
-    #      "https://artwork.emudeck.com/assets/default/logo/store.png"),
+    #      "https://f005.backblazeb2.com/file/rift-frontend/assets/default/logo/store.png"),
     # ]
     # for rel_path, url in extras:
     #     dest_path = assets_dir / rel_path
@@ -527,7 +527,7 @@ def rl_download_and_extract_artwork_platforms(on_platform_done=None):
                 print(f"Skipped: {platform} already extracted at {extracted_folder} with {num_files} files.")
                 continue
 
-        url = f"https://artwork.emudeck.com/artwork_deck/{platform}.zip"
+        url = f"https://f005.backblazeb2.com/file/rift-frontend/artwork/{platform}.zip"
         log_message(f"Downloading: {platform}")
         print(f"Downloading: {platform}")
 
