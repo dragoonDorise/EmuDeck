@@ -15,14 +15,15 @@ def ryujinx_get_url():
     elif system.startswith("win"):
         exename = "win_x64.zip"
     elif system == "darwin":
-        return "https://codeberg.org/dragoonDorise/test/releases/download/test/Ryujinx.app.zip"
+        exename = "macos_arm64.app.tar.gz"
+        #return "https://codeberg.org/dragoonDorise/test/releases/download/test/Ryujinx.app.zip"
     else:
         raise ValueError(f"Unsupported system: {system}")
 
-    if system == "linux":
-        if platform.machine() in ("aarch64", "arm64"):
-            return "https://codeberg.org/attachments/5c65822a-f311-42cc-8304-6300009097fa"
-        return "https://codeberg.org/attachments/b57a33b2-ccf7-4e0d-b434-126de0601602"
+    # if system == "linux":
+    #     if platform.machine() in ("aarch64", "arm64"):
+    #         return "https://codeberg.org/attachments/5c65822a-f311-42cc-8304-6300009097fa"
+    #     return "https://codeberg.org/attachments/b57a33b2-ccf7-4e0d-b434-126de0601602"
 
     resp = requests.get(
         "https://git.ryujinx.app/api/v1/repos/Ryubing/Canary/releases/latest",
@@ -56,7 +57,7 @@ def ryujinx_install():
             target = destination
 
         elif system == "darwin":
-            return install_emu("ryujinx", repo, "zip", emus_folder)
+            return install_emu("ryujinx", repo, "tar.gz", emus_folder)
 
         else:
             raise ValueError(f"Unsupported system: {system}")
