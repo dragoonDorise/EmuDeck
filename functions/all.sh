@@ -117,6 +117,7 @@ source "$emudeckBackend"/functions/EmuScripts/emuDeckFlycast.sh
 source "$emudeckBackend"/functions/EmuScripts/emuDeckSupermodel.sh
 source "$emudeckBackend"/functions/EmuScripts/emuDeckModel2.sh
 source "$emudeckBackend"/functions/EmuScripts/emuDeckZsnes.sh
+source "$emudeckBackend"/functions/EmuScripts/emuDeckKytyPS5.sh
 #arm
 source "$emudeckBackend"/functions/EmuScripts/emuDeckARMSX2.sh
 
