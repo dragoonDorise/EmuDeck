@@ -146,6 +146,10 @@ RPCS3_install(){
 	# fi
 
 	local staticversion="https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-ffc50905a640146ddd66ee15d29d90f5841e84f0/rpcs3-v0.0.42-19759-ffc50905_linux64.AppImage"
+	
+	if [ $CPUarch == "arm" ]; then
+		staticversion="https://github.com/RPCS3/rpcs3-binaries-linux-arm64/releases/download/build-26c0f450b42c28a9fe745fdfe8ff4246543a36c5/rpcs3-v0.0.44-20683-26c0f450_linux_aarch64.AppImage"
+	fi
 
 	if ! installEmuAI "$RPCS3_emuName" "" "$staticversion" "rpcs3" "" "emulator" "$showProgress"; then
 		return 1
