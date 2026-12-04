@@ -11,13 +11,8 @@ KYTYPS5_install(){
     echo "Begin KytyPS5 Install"
     local showProgress=$1
 
-    local api_url='https://api.github.com/repos/KytyPS5/KytyPS5/releases/latest'
     local kytyps5_url
-    kytyps5_url="$(curl -s -H "User-Agent: EmuDeck" "$api_url" \
-        | jq -r '.assets[]
-                 | select(.name | endswith("-Linux-x86_64.tar.gz"))
-                 | .browser_download_url' \
-        | head -n 1)"
+    kytyps5_url="$(getLatestReleaseURLGH "KytyPS5/KytyPS5" ".tar.gz" "Linux-x86_64" "KytyPS5-")"
 
     if [[ -z "$kytyps5_url" || "$kytyps5_url" == "null" ]]; then
         echo "Error getting latest KytyPS5 Linux x86_64 release URL"
@@ -98,6 +93,5 @@ KYTYPS5_addToSteam(){
 
 KYTYPS5_uninstall(){
     echo "Begin KytyPS5 uninstall"
-
-    rm -rf "$KYTYPS5_emuPath"
+    uninstallGeneric "$KYTYPS5_emuName" "$KYTYPS5_emuPath" "" "emulator"
 }
