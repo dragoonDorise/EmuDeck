@@ -194,7 +194,8 @@ for install_command in \
 	"$doInstallXenia Xenia_install" \
 	"$doInstallModel2 Model2_install" \
 	"$doInstallZSNES ZSNES_install" \
-	"$doInstallShadPS4 ShadPS4_install"; do
+	"$doInstallShadPS4 ShadPS4_install" \
+	"$doInstallShadPS4 KYTYPS5_install"; do
 
 	condition=$(echo "$install_command" | awk '{print $1}')
 	command=$(echo "$install_command" | cut -d' ' -f2-)
@@ -234,6 +235,7 @@ for setup_command in \
 	"$doSetupCitron Citron_init" \
 	"$doSetupRyujinx Ryujinx_init" \
 	"$doSetupShadPS4 ShadPS4_init" \
+	"$doSetupKYTYPS5 KYTYPS5_init" \
 	"$doSetupPPSSPP PPSSPP_init" \
 	"$doSetupXemu Xemu_init" \
 	"$doSetupMAME MAME_init" \

@@ -33,6 +33,7 @@ function jsonToBashVars(){
     setSetting doInstallBigPEmu  "$(jq .installEmus.bigpemu.status $json)"
     setSetting doInstallZSNES "$(jq .installEmus.zsnes.status "$json")"
     setSetting doInstallShadPS4  "$(jq .installEmus.shadps4.status $json)"
+    setSetting doInstallKYTYPS5 "$(jq .installEmus.kytyps5.status $json)"
 
 
 
@@ -68,6 +69,7 @@ function jsonToBashVars(){
     setSetting doSetupBigPEmu  "$(jq .overwriteConfigEmus.bigpemu.status $json)"
     setSetting doSetupZSNES "$(jq .overwriteConfigEmus.zsnes.status "$json")"
     setSetting doSetupShadPS4  "$(jq .overwriteConfigEmus.shadps4.status $json)"
+    setSetting doSetupKYTYPS5 "$(jq .overwriteConfigEmus.kytyps5.status $json)"
 
     #Frontends
     setSetting doSetupSRM "$(jq .installFrontends.deckyromlauncher.status $json)"
