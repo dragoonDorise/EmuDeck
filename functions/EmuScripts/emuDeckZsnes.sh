@@ -30,6 +30,10 @@ ZSNES_install(){
 	chmod +x "$romsPath/emulators/zsnes.sh"
 
 	createDesktopShortcut "$HOME/.local/share/applications/zsnes.desktop" "$ZSNES_emuName" "$toolsPath/launchers/zsnes.sh" "False"
+
+	if [[ ! -f "$ZSNES_configFile" ]]; then
+		ZSNES_init || return 1
+	fi
 }
 
 ZSNES_init(){
