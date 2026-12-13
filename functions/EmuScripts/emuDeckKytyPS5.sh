@@ -34,9 +34,6 @@ KYTYPS5_install(){
             "$KYTYPS5_emuPath/kyty_emulator" \
             "$KYTYPS5_emuPath/kyty_updater" || return 1
 
-        if [[ ! -f "$KYTYPS5_configFile" ]]; then
-            KYTYPS5_init || return 1
-        fi
 
     else
         return 1
