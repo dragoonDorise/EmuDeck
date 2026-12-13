@@ -226,12 +226,17 @@ def add_steam_shortcut(id, name, target_path, start_dir, icon_path, steam_dir, u
 
     # Normalizar el nombre y la ruta para evitar duplicados por mayúsculas o espacios
     normalized_name = name.strip().lower()
-    normalized_target = target_path.strip().lower()
+    normalized_target = target_path.strip().strip('"').strip().lower()
 
     # Comprobar si ya existe un acceso directo con el mismo nombre o ruta
     for shortcut in shortcuts_data.get("shortcuts", {}).values():
         existing_name = shortcut.get("appname", "").strip().lower()
-        existing_target = shortcut.get("exe", "").strip('"').strip().lower()
+        existing_target = shortcut.get("exe", "").strip().strip('"').strip().lower()
+        existing_args = shortcut.get("LaunchOptions", "").strip()
+
+        # Un juego con argumentos no es el acceso del emulador
+        if existing_args:
+            continue
 
         if existing_name == normalized_name or existing_target == normalized_target:
             print(f"El acceso directo '{name}' ya existe en Steam y no se añadirá.")
