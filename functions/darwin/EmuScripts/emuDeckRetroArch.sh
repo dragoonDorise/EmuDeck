@@ -46,3 +46,5 @@ RetroArch_Beetle_PSX_HW_wideScreenOn(){ py_run retroarch_Beetle_PSX_HW_wideScree
 RetroArch_Beetle_PSX_HW_wideScreenOff(){ py_run retroarch_Beetle_PSX_HW_wideScreenOff; }
 RetroArch_Flycast_wideScreenOn(){ py_run retroarch_Flycast_wideScreenOn; }
 RetroArch_Flycast_wideScreenOff(){ py_run retroarch_Flycast_wideScreenOff; }
+RetroArch_setABXYstyle(){ py_run retroarch_set_abxy_style; }
+RetroArch_setBAYXstyle(){ py_run retroarch_set_bayx_style; }
