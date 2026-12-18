@@ -13,6 +13,7 @@ ScummVM_cleanup(){
 
 #Install
 ScummVM_install(){
+	statInstall "scummvm"
 	installEmuFP "${ScummVM_emuName}" "${ScummVM_emuPath}" "emulator" ""
 
 }
@@ -40,15 +41,6 @@ ScummVM_setLanguage(){
 	local languageOpt="gui_language="
 	newLanguageOpt='gui_language='"$language"
 	changeLine "$languageOpt" "$newLanguageOpt" "$ScummVM_configFile"
-}
-
-#update
-ScummVM_update(){
-	configEmuFP "${ScummVM_emuName}" "${ScummVM_emuPath}"
-	ScummVM_setupStorage
-	ScummVM_setEmulationFolder
-	ScummVM_setupSaves
-	ScummVM_flushEmulatorLauncher
 }
 
 #ConfigurePaths

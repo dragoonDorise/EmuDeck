@@ -40,6 +40,7 @@ XeniaNative_installLauncher(){
 
 #Install
 XeniaNative_install(){
+	statInstall "xenia"
 	local version
 	version=$1
 	local showProgress="$2"
@@ -144,13 +145,6 @@ XeniaNative_cleanLegacyProtonInstall(){
 	fi
 
 	rm -f "$romsPath/xbox360/xenia-emu.sh" &> /dev/null
-}
-
-#update
-XeniaNative_update(){
-	echo "NYI"
-	XeniaNative_setupSaves
-	XeniaNative_flushEmulatorLauncher
 }
 
 #ConfigurePaths

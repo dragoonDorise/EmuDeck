@@ -47,6 +47,7 @@ Ryujinx_cleanup(){
 
 #Install
 Ryujinx_install(){
+	statInstall "ryujinx"
     echo "Begin Ryujinx Install"
     local showProgress=$1
     local url
@@ -94,25 +95,6 @@ Ryujinx_init(){
 
     Ryujinx_set_gamepad_name
 
-}
-
-#update
-Ryujinx_update(){
-    echo "Begin Ryujinx update"
-
-    configEmuAI "yuzu" "config" "$HOME/.config/Ryujinx" "$emudeckBackend/configs/Ryujinx"
-
-    Ryujinx_setEmulationFolder
-    Ryujinx_setupStorage
-    Ryujinx_setupSaves
-    Ryujinx_finalize
-    Ryujinx_flushEmulatorLauncher
-
-	if [ -e "$ESDE_toolPath" ] || [ -f "${toolsPath}/$ESDE_downloadedToolName" ] || [ -f "${toolsPath}/$ESDE_oldtoolName.AppImage" ]; then
-		Yuzu_addESConfig
-	else
-		echo "ES-DE not found. Skipped adding custom system."
-	fi
 }
 
 #ConfigurePaths
@@ -374,8 +356,8 @@ Ryujinx_set_gamepad_name() {
   
   local pads tmp
 
-  pads="$(Ryujinx_getOrderedGamepads)" || { echo "No controller detected, keeping default input config" >&2; return 1; }
-  { [ -n "$pads" ] && [ "$pads" != "[]" ]; } || { echo "Could not read gamepads" >&2; return 1; }
+  pads="$(Ryujinx_getOrderedGamepads)" || { echo "No controller detected, keeping default input config" >&2; return 0; }
+  { [ -n "$pads" ] && [ "$pads" != "[]" ]; } || { echo "Could not read gamepads" >&2; return 0; }
 
   echo "Detected gamepads: $(echo "$pads" | jq -c '[.[] | {player, name}]')"
 

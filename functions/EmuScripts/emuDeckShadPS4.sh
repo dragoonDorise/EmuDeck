@@ -16,6 +16,7 @@ ShadPS4_cleanup(){
 }
 
 ShadPS4_install(){
+	statInstall "shadps4"
     echo "Begin ShadPS4 Install"
     local showProgress=$1
 
@@ -61,10 +62,6 @@ ShadPS4_init(){
     ShadPS4_setupSaves
     ShadPS4_flushEmulatorLauncher
     ShadPS4_setLanguage
-}
-
-ShadPS4_update(){
-    ShadPS4_install "$1"
 }
 
 # Configuration Paths

@@ -118,6 +118,7 @@ RPCS3_ApiGetUpdateInfo(){
 
 #Install
 RPCS3_install(){
+	statInstall "rpcs3"
 	setMSG "Installing RPCS3"
 
 	# Migrates configurations to RPCS3 AppImage
@@ -145,6 +146,10 @@ RPCS3_install(){
 	# fi
 
 	local staticversion="https://github.com/RPCS3/rpcs3-binaries-linux/releases/download/build-ffc50905a640146ddd66ee15d29d90f5841e84f0/rpcs3-v0.0.42-19759-ffc50905_linux64.AppImage"
+	
+	if [ $CPUarch == "arm" ]; then
+		staticversion="https://github.com/RPCS3/rpcs3-binaries-linux-arm64/releases/download/build-26c0f450b42c28a9fe745fdfe8ff4246543a36c5/rpcs3-v0.0.44-20683-26c0f450_linux_aarch64.AppImage"
+	fi
 
 	if ! installEmuAI "$RPCS3_emuName" "" "$staticversion" "rpcs3" "" "emulator" "$showProgress"; then
 		return 1
@@ -176,18 +181,6 @@ RPCS3_setLanguage(){
 		newLanguageOpt="${RPCS3_languages[$language]}"
 		iniFieldUpdate "$RPCS3_configFile" "" "$languageOpt" "$newLanguageOpt" ": "
 	fi
-}
-
-#update
-RPCS3_update(){
-	RPCS3_migrate
-	configEmuAI "$RPCS3_emuName" "config" "$HOME/.config/rpcs3" "$emudeckBackend/configs/rpcs3"
-	RPCS3_setupStorage
-	RPCS3_setEmulationFolder
-	RPCS3_setupSaves
-	RPCS3_addESConfig
-	RPCS3_flushEmulatorLauncher
-
 }
 
 #ConfigurePaths

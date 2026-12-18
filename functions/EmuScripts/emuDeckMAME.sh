@@ -13,6 +13,7 @@ MAME_cleanup(){
 
 #Install
 MAME_install(){
+	statInstall "mame"
 	installEmuFP "${MAME_emuName}" "${MAME_emuPath}" "emulator" ""
 }
 
@@ -47,17 +48,6 @@ MAME_init(){
 		mv "$HOME/.mame/ini/ui.ini" "$HOME/.mame/ini/ui.ini.bak"
 	fi
 
-}
-
-#update
-MAME_update(){
-	configEmuAI "${MAME_emuName}" "mame" "$HOME/.mame" "$emudeckBackend/configs/mame"
-	updateEmuFP "${MAME_emuName}" "${MAME_emuPath}" "emulator" ""
-	MAME_setupStorage
-	MAME_setEmulationFolder
-	MAME_setupSaves
-	MAME_flushEmulatorLauncher
-	MAME_addSteamInputProfile
 }
 
 #ConfigurePaths

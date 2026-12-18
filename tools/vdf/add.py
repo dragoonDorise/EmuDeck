@@ -226,18 +226,26 @@ def add_steam_shortcut(id, name, target_path, start_dir, icon_path, steam_dir, u
 
     # Normalizar el nombre y la ruta para evitar duplicados por mayúsculas o espacios
     normalized_name = name.strip().lower()
-    normalized_target = target_path.strip().lower()
+    normalized_target = target_path.strip().strip('"').strip().lower()
 
     # Comprobar si ya existe un acceso directo con el mismo nombre o ruta
     for shortcut in shortcuts_data.get("shortcuts", {}).values():
         existing_name = shortcut.get("appname", "").strip().lower()
-        existing_target = shortcut.get("exe", "").strip('"').strip().lower()
+        existing_target = shortcut.get("exe", "").strip().strip('"').strip().lower()
+        existing_args = shortcut.get("LaunchOptions", "").strip()
+
+        # Un juego con argumentos no es el acceso del emulador
+        if existing_args:
+            continue
 
         if existing_name == normalized_name or existing_target == normalized_target:
             print(f"El acceso directo '{name}' ya existe en Steam y no se añadirá.")
             changed = add_tag(shortcut, collection)
             if changed:
                 print(f"Etiqueta '{collection}' añadida al acceso directo existente '{name}'")
+            if shortcut.get("icon", "") != icon_path:
+                shortcut["icon"] = icon_path
+                changed = True
             if recent:
                 shortcut["LastPlayTime"] = int(time.time())
                 changed = True
@@ -248,6 +256,9 @@ def add_steam_shortcut(id, name, target_path, start_dir, icon_path, steam_dir, u
             existing_id = to_unsigned_app_id(shortcut.get("appid"))
             if existing_id is None:
                 existing_id = int(generate_short_app_id(shortcut.get("exe", "").strip('"'), shortcut.get("appname", "")))
+            if not os.path.exists(os.path.join(grid_path, f"{existing_id}p.png")):
+                os.makedirs(grid_path, exist_ok=True)
+                copy_steam_images(grid_path, id, existing_id)
             add_to_collection(user_id, collection, existing_id)
             return  # Salir sin añadir el acceso directo
 
@@ -263,7 +274,7 @@ def add_steam_shortcut(id, name, target_path, start_dir, icon_path, steam_dir, u
         "appname": name,
         "exe": f'"{target_path}"',
         "StartDir": f'"{start_dir}"',
-        "icon": f'"{icon_path}"',
+        "icon": icon_path,
         "ShortcutPath": "",
         "LaunchOptions": "",
         "IsHidden": 0,

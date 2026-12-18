@@ -14,6 +14,7 @@ RPCS3_cleanup(){
 
 #Install
 RPCS3_install(){
+	statInstall "rpcs3"
 	installEmuFP "${RPCS3_remuName}" "${RPCS3_emuPath}"
 }
 
@@ -31,15 +32,6 @@ RPCS3_init(){
 #Fix for autoupdate
 Rpcsx3_install(){
 	RPCS3_install
-}
-
-#update
-RPCS3_update(){
-	configEmuFP "${RPCS3_remuName}" "${RPCS3_emuPath}"
-	RPCS3_setupStorage
-	RPCS3_setEmulationFolder
-	RPCS3_setupSaves
-	RPCS3_addESConfig
 }
 
 #ConfigurePaths

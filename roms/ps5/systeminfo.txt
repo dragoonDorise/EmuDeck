@@ -1,0 +1,17 @@
+System name:
+ps5
+
+Full system name:
+Sony PlayStation 5
+
+Supported file extensions:
+.bin .BIN .zar .ZAR
+
+Launch command:
+PLACEHOLDER %ROM%
+
+Platform (for scraping):
+ps5
+
+Theme folder:
+ps5

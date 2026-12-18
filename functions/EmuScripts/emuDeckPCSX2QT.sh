@@ -12,6 +12,7 @@ PCSX2QT_cleanup() {
 
 #Install
 PCSX2QT_install() {
+	statInstall "pcsx2"
 	echo "Begin PCSX2-QT Install"
 	local showProgress="$1"
 
@@ -64,18 +65,6 @@ PCSX2QT_init() {
 
 PCSX2QT_addParser(){
 	addParser "sony_ps2_pcsx2.json"
-}
-
-#update
-PCSX2QT_update() {
-	setMSG "Updating $PCSX2QT_emuName settings."
-	configEmuAI "$PCSX2QT_emuName" "config" "$HOME/.config/PCSX2" "$emudeckBackend/configs/pcsx2qt/.config/PCSX2"
-	PCSX2QT_setEmulationFolder
-	PCSX2QT_setupStorage
-	PCSX2QT_setupSaves
-	PCSX2QT_setupControllers
-	PCSX2QT_flushEmulatorLauncher
-
 }
 
 #ConfigurePaths

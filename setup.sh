@@ -9,16 +9,6 @@ emudeckBackend="$HOME/.config/EmuDeck/backend/"
 MSG=$emudeckLogs/msg.log
 echo "0" > "$MSG"
 
-#Darwin
-appleChip=$(uname -m)
-if [ $(uname) != "Linux" ]; then
-	if [ $appleChip = 'arm64' ]; then
-		PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
-	else
-		PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"
-	fi
-fi
-
 #
 ##
 ## Pid Lock...
@@ -118,8 +108,15 @@ curl -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-
 
 source "$emudeckBackend"/functions/helperFunctions.sh
 source "$emudeckBackend"/functions/jsonToBashVars.sh
+if [ "$(uname)" == "Darwin" ]; then
+	source "$emudeckBackend"/functions/darwin/helperFunctions.sh
+fi
 jsonToBashVars "$emudeckFolder/settings.json"
 source "$emudeckBackend/functions/all.sh"
+statInstall "system"
+if isEarlyBranch; then
+	statInstall "early"
+fi
 
 
 #after sourcing functins, check if path is empty.
@@ -157,6 +154,9 @@ cp "$emudeckBackend/tools/appID.py" "${toolsPath}/appID.py"
 cp "$emudeckBackend/tools/emu-launch.sh" "${toolsPath}/emu-launch.sh"
 chmod +x "${toolsPath}/emu-launch.sh"
 
+#Forced SRM so the App won't fail
+SRM_flushToolLauncher
+
 
 max_jobs=5
 current_jobs=0
@@ -193,7 +193,9 @@ for install_command in \
 	"$doInstallSupermodel Supermodel_install" \
 	"$doInstallXenia Xenia_install" \
 	"$doInstallModel2 Model2_install" \
-	"$doInstallShadPS4 ShadPS4_install"; do
+	"$doInstallZSNES ZSNES_install" \
+	"$doInstallShadPS4 ShadPS4_install" \
+	"$doInstallShadPS4 KYTYPS5_install"; do
 
 	condition=$(echo "$install_command" | awk '{print $1}')
 	command=$(echo "$install_command" | cut -d' ' -f2-)
@@ -233,6 +235,7 @@ for setup_command in \
 	"$doSetupCitron Citron_init" \
 	"$doSetupRyujinx Ryujinx_init" \
 	"$doSetupShadPS4 ShadPS4_init" \
+	"$doSetupKYTYPS5 KYTYPS5_init" \
 	"$doSetupPPSSPP PPSSPP_init" \
 	"$doSetupXemu Xemu_init" \
 	"$doSetupMAME MAME_init" \
@@ -248,6 +251,7 @@ for setup_command in \
 	"$doSetupModel2 Model2_init" \
 	"$doSetupCemu Cemu_init" \
 	"$doSetupBigPEmu BigPEmu_init" \
+	"$doSetupZSNES ZSNES_init" \
 	"$doSetupXenia Xenia_init"; do
 
 	condition=$(echo "$setup_command" | awk '{print $1}')

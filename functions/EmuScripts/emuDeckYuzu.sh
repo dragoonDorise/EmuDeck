@@ -58,6 +58,7 @@ Yuzu_cleanup() {
 
 #Install
 Yuzu_install() {
+	statInstall "yuzu"
     echo "Begin Yuzu Install"
 
     local showProgress=$1
@@ -107,22 +108,6 @@ Yuzu_init() {
     Yuzu_addParser
     Yuzu_setLanguage
 
-}
-
-#update
-Yuzu_update() {
-    echo "Begin Yuzu update"
-
-    Yuzu_migrate
-
-    configEmuAI "$Yuzu_emuName" "config" "$HOME/.config/yuzu" "$emudeckBackend/configs/org.yuzu_emu.yuzu/config/yuzu"
-    configEmuAI "$Yuzu_emuName" "data" "$HOME/.local/share/yuzu" "$emudeckBackend/configs/org.yuzu_emu.yuzu/data/yuzu"
-
-    Yuzu_setEmulationFolder
-    Yuzu_setupStorage
-    Yuzu_setupSaves
-    Yuzu_finalize
-    Yuzu_flushEmulatorLauncher
 }
 
 #ConfigurePaths

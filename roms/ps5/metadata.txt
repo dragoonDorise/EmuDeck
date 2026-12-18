@@ -1,0 +1,4 @@
+collection: Sony PlayStation 5
+shortname: ps5
+extensions: bin, BIN, zar, ZAR
+launch: powershell -ExecutionPolicy Bypass -NoProfile -File PLACEHOLDER {file.path}

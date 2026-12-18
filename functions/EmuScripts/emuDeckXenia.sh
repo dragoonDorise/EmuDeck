@@ -16,6 +16,7 @@ Xenia_cleanup(){
 
 #Install
 Xenia_install(){
+	statInstall "xenia"
 	local version
 	version=$1
 	local showProgress="$2"
@@ -104,13 +105,6 @@ function Xenia_getPatches() {
 
 }
 
-
-#update
-Xenia_update(){
-	echo "NYI"
-	Xenia_setupSaves
-	Xenia_flushEmulatorLauncher
-}
 
 #ConfigurePaths
 Xenia_setEmulationFolder(){

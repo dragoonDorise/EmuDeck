@@ -13,6 +13,7 @@ PPSSPP_cleanup(){
 
 #Install
 PPSSPP_install(){
+	statInstall "ppsspp"
 	setMSG "Installing $PPSSPP_emuName" 
 	installEmuFP "${PPSSPP_emuName}" "${PPSSPP_emuPath}" "emulator" ""
 }
@@ -32,18 +33,6 @@ PPSSPP_init(){
 	PPSSPP_setRetroAchievements
 	PPSSPP_setResolution
 	#SRM_createParsers
-	PPSSPP_flushEmulatorLauncher
-}
-
-#update
-PPSSPP_update(){
-	setMSG "Updating $PPSSPP_emuName settings."
-	configEmuFP "${PPSSPP_emuName}" "${PPSSPP_emuPath}"
-	updateEmuFP "${PPSSPP_emuName}" "${PPSSPP_emuPath}" "emulator" ""
-	PPSSPP_setupStorage
-	PPSSPP_setEmulationFolder
-	PPSSPP_setupSaves
-	#PPSSPP_addSteamInputProfile
 	PPSSPP_flushEmulatorLauncher
 }
 

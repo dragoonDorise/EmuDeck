@@ -48,6 +48,7 @@ Citron_cleanup() {
 
 #Install
 Citron_install() {
+	statInstall "citron"
   setMSG "Begin Citron Install"
 
   local showProgress=$1
@@ -108,13 +109,6 @@ Citron_init() {
 
     #Citron_setLanguage
 
-}
-
-#update
-Citron_update() {
-    echo "Begin Citron update"
-
-    Citron_init
 }
 
 #ConfigurePaths

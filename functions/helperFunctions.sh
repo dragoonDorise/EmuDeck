@@ -404,6 +404,19 @@ function checkForFile(){
 		  fi
 	done
 }
+# Install stats
+function statInstall(){
+	local platform="linux"
+	if [ "$CPUarch" == "arm" ]; then
+		platform="linux-arm"
+	fi
+	( curl -fsL -m 5 -o /dev/null "https://github.com/EmuDeck/stats/releases/download/beacons/$1-$platform.txt" >/dev/null 2>&1 & )
+}
+
+# Tells if the backend is on an early channel branch (early or early-unstable)
+function isEarlyBranch(){
+	[[ "$(git -C "$emudeckBackend" branch --show-current 2>/dev/null)" == early* ]]
+}
 
 function getLatestReleaseURLGH(){
 	local repository=$1
@@ -417,8 +430,13 @@ function getLatestReleaseURLGH(){
 		url="https://api.github.com/repos/${repository}/releases/latest"
 	fi
 
-	curl -fSs "$url" | \
-		jq -r '[ .assets[] | select(.name | contains("'"$fileNameContains"'") and startswith("'"$fileNameStartsWith"'") and endswith("'"$fileType"'")).browser_download_url ][0] // empty'
+	url=$(curl -fSs "$url" | \
+		jq -r '[ .assets[] | select(.name | contains("'"$fileNameContains"'") and startswith("'"$fileNameStartsWith"'") and endswith("'"$fileType"'")).browser_download_url ][0] // empty')
+		
+	if [ -z "$url" ]; then
+		url=$(getMirrorURLGH "$repository" "$fileType" "$fileNameContains" "$fileNameStartsWith" "")
+	fi
+	echo "$url"
 }
 
 function getReleaseURLGH(){
@@ -435,7 +453,7 @@ function getReleaseURLGH(){
 	fi
 
 	# fetch and filter assets
-	curl -fSs "$url" | \
+	url=$(curl -fSs "$url" | \
 	jq -r --arg contains "$fileNameContains" \
 		--arg startsWith "$fileNameStartsWith" \
 		--arg endsWith "$fileType" \
@@ -452,6 +470,41 @@ function getReleaseURLGH(){
 						true
 					end)
 			).browser_download_url
+		][0] // empty')
+
+	if [ -z "$url" ]; then
+		url=$(getMirrorURLGH "$repository" "$fileType" "$fileNameContains" "$fileNameStartsWith" "$fileNameDoesNotContain")
+	fi
+	echo "$url"
+
+}
+
+function getMirrorURLGH(){
+	local repository=$(tr "[:upper:]" "[:lower:]" <<< "$1")
+	local fileType=$2
+	local fileNameContains=$3
+	local fileNameStartsWith=$4
+	local fileNameDoesNotContain=$5
+	local index="${emudeckMirrorIndex:-https://github.com/EmuDeck/emulators-mirror/releases/download/latest/index.json}"
+
+	curl -fsSL "$index" | \
+	jq -r --arg repo "$repository" \
+		--arg contains "$fileNameContains" \
+		--arg startsWith "$fileNameStartsWith" \
+		--arg endsWith "$fileType" \
+		--arg doesNotContain "$fileNameDoesNotContain" '
+		[
+			.repos[$repo].assets[]? |
+			select(.name |
+					contains($contains) and
+					startswith($startsWith) and
+					endswith($endsWith) and
+					(if $doesNotContain != "" then
+						contains($doesNotContain) | not
+					else
+						true
+					end)
+			).url
 		][0] // empty'
 }
 
@@ -648,10 +701,11 @@ function createDesktopShortcut(){
 	local exec=$3
 	local terminal=$4
 	local icon
+	local frameOption=""
 
 	rm -f "$Shortcutlocation"
 
-	balooctl check
+	balooctl6 check
 
 	mkdir -p "$HOME/.local/share/applications/"
 
@@ -673,12 +727,6 @@ function createDesktopShortcut(){
 		fi	
 	fi
 	
-	if [[ "$name" == *Steam-ROM-Manager* ]]; then	
-		if [ "$(getProductName)" == "frame" ]; then
-			frameOption=""
-		fi	
-	fi
-	
 	
 
 	echo "#!/usr/bin/env xdg-open
@@ -693,7 +741,7 @@ function createDesktopShortcut(){
 	StartupNotify=false" > "$Shortcutlocation"
 	chmod +x "$Shortcutlocation"
 
-	balooctl check
+	balooctl6 check
 
 	echo "$Shortcutlocation created"
 }
@@ -738,7 +786,7 @@ function desktopShortcutFieldUpdate(){
 			fi
 		fi
 		sed -E -i "s|$shortcutKey\\s*=\\s*.*|$shortcutKey=$shortcutValue|g" "$shortcutFile"
-		balooctl check
+		balooctl6 check
 	fi
 }
 
@@ -980,6 +1028,7 @@ zipLogs() {
 
 setResolutions(){
 	Eden_setResolution
+	ARMSX2_setResolution
 	Azahar_setResolution
 	Dolphin_setResolution
 	DuckStation_setResolution
@@ -1163,6 +1212,7 @@ function emulatorInit(){
 	if [ -z $args ];then 
 		case "$emuNameLower" in
 			ryujinx) autoMapEmulatorStatus="$autoMapSwitch" ;;
+			eden)    autoMapEmulatorStatus="$autoMapSwitch" ;;
 			dolphin) autoMapEmulatorStatus="$autoMapDolphin" ;;
 			cemu)    autoMapEmulatorStatus="$autoMapCemu" ;;
 			*)       autoMapEmulatorStatus="false" ;;
@@ -1286,7 +1336,15 @@ function emulatorCheckAndInstall(){
 
 	if [ "$("${prefix}_IsInstalled")" != "true" ]; then
 		echo "$prefix is not installed, installing"
+		local nameVar="${prefix}_toolName"
+		[ -n "${!nameVar}" ] || nameVar="${prefix}_emuName"
+		local name="${!nameVar:-$prefix}"
+		zenity --progress --pulsate --no-cancel --width 450 \
+			--title "EmuDeck" \
+			--text "Installing $name, please wait..." 2>/dev/null &
+		local zenityPid=$!
 		"${prefix}_install" && "${prefix}_init"
+		kill "$zenityPid" 2>/dev/null
 	else
 		echo "$prefix is installed"
 	fi

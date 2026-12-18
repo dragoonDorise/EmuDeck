@@ -12,6 +12,7 @@ mGBA_cleanup(){
 
 #Install
 mGBA_install(){
+	statInstall "mgba"
 	echo "Begin mGBA Install"
 	local showProgress="$1"
 	local appName="x64.appimage"
@@ -47,17 +48,6 @@ mGBA_init(){
 	mGBA_flushEmulatorLauncher
 	mGBA_setESDEEmu
 	mGBA_addParser
-}
-
-#update
-mGBA_update(){
-	setMSG "Updating $mGBA_emuName settings."
-	configEmuAI "$mGBA_emuName" "config" "$HOME/.config/mgba" "$emudeckBackend/configs/mgba"
-	mGBA_setupStorage
-	mGBA_setEmulationFolder
-	mGBA_setupSaves
-	mGBA_addSteamInputProfile
-	mGBA_flushEmulatorLauncher
 }
 
 #ConfigurePaths

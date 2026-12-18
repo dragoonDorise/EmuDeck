@@ -10,6 +10,7 @@ DuckStation_configFile="$HOME/.local/share/duckstation/settings.ini"
 
 #Install
 DuckStation_install(){
+	statInstall "duckstation"
 	echo "Begin $DuckStation_emuName Install"
 	local showProgress="$1"
 	local format="AppImage"
@@ -47,17 +48,6 @@ DuckStation_init(){
 	DuckStation_setCustomizations
 	DuckStation_setResolution
 	#SRM_createParsers
-	DuckStation_flushEmulatorLauncher
-}
-
-#update
-DuckStation_update(){
-	setMSG "Updating $DuckStation_emuName settings."
-	configEmuAI "$DuckStation_emuName" "duckstation"  "$DuckStation_configPath" "$emudeckBackend/configs/duckstation"
-	DuckStation_setupStorage
-	DuckStation_setEmulationFolder
-	DuckStation_setupSaves
-	#DuckStation_addSteamInputProfile
 	DuckStation_flushEmulatorLauncher
 }
 

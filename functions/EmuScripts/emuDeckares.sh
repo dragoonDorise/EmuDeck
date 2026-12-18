@@ -12,6 +12,7 @@ ares_cleanup(){
 
 #Install
 ares_install() {
+	statInstall "ares"
 	setMSG "Installing $ares_emuName"
 
 	installEmuFP "${ares_emuName}" "${ares_emuPath}" "emulator" ""
@@ -32,21 +33,6 @@ ares_init() {
   	ares_getQuarkShaders
 	ares_addESConfig
 	#SRM_createParsers
-	ares_flushEmulatorLauncher
-}
-
-#update
-ares_update() {
-	setMSG "Installing $ares_emuName"
-
-	configEmuFP "${ares_emuName}" "${ares_emuPath}"
-	updateEmuFP "${ares_emuName}" "${ares_emuPath}" "emulator" ""
-	ares_setupStorage
-	ares_setEmulationFolder
-	ares_setupSaves
-	ares_getDefaultShaders
-  	ares_getQuarkShaders
-	ares_addESConfig
 	ares_flushEmulatorLauncher
 }
 

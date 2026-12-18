@@ -13,6 +13,7 @@ Flycast_cleanup(){
 
 #Install
 Flycast_install(){
+	statInstall "flycast"
 	setMSG "Installing $Flycast_emuName"
 	installEmuFP "${Flycast_emuName}" "${Flycast_emuPath}" "emulator" ""
 }
@@ -32,18 +33,6 @@ Flycast_init(){
 	Flycast_addSteamInputProfile
 	Flycast_setESDEEmu
 	Flycast_addParser
-}
-
-#update
-Flycast_update(){
-	setMSG "Updating $Flycast_emuName settings."
-	configEmuFP "${Flycast_emuName}" "${Flycast_emuPath}"
-	Flycast_setupStorage
-	Flycast_setEmulationFolder
-	Flycast_setupSaves
-	#Flycast_addSteamInputProfile
-	Flycast_flushEmulatorLauncher
-	Flycast_addSteamInputProfile
 }
 
 #ConfigurePaths

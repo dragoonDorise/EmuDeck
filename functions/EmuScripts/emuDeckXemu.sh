@@ -25,6 +25,7 @@ Xemu_cleanup(){
 
 #Install
 Xemu_install() {
+	statInstall "xemu"
 	installEmuFP "${Xemu_emuName}" "${Xemu_emuPath}" "emulator" ""
 }
 
@@ -41,16 +42,6 @@ Xemu_init() {
 	Xemu_flushEmulatorLauncher
 	Xemu_setLanguage
 	Xemu_setupSaves
-}
-
-#update
-Xemu_update() {
-	configEmuFP "${Xemu_emuName}" "${Xemu_emuPath}"
-	Xemu_migrate
-	Xemu_setupStorage
-	Xemu_setEmulationFolder
-	Xemu_setupSaves
-	Xemu_flushEmulatorLauncher
 }
 
 #ConfigurePaths
