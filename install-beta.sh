@@ -216,5 +216,14 @@ ozone=""
 if [ "$XDG_SESSION_TYPE" = "wayland" ] || [ -n "$WAYLAND_DISPLAY" ]; then
     ozone="--ozone-platform=x11"
 fi
-~/Applications/EmuDeck.AppImage $sandbox $ozone
+
+# HACK: Make EmuDeck work when using the ARM version of SteamOS (the flavor that comes with Steam Frame, also known as DeckardOS).
+# Normally, opening EmuDeck on DeckardOS fails due to a FUSE2 error. We work around this by extracting the appimage and running it directly out of there.
+# When EmuDeck's Electron dependencies are updated to use FUSE3 for appimages, this hack should no longer be needed.
+if [ "$CPU_ARCH" == "arm" ] && [ "$linuxID" == "SteamOS" ]; then
+    ~/Applications/EmuDeck.AppImage --appimage-extract-and-run
+else
+    ~/Applications/EmuDeck.AppImage $sandbox
+fi
+
 exit
