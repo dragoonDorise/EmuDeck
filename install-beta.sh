@@ -139,5 +139,13 @@ fi
 mkdir -p ~/Applications
 curl -L "${EMUDECK_URL}" -o ~/Applications/EmuDeck.AppImage 2>&1 | stdbuf -oL tr '\r' '\n' | sed -u 's/^ *\([0-9][0-9]*\).*\( [0-9].*$\)/\1\n#Download Speed\:\2/' | zenity --progress --title "Downloading EmuDeck" --width 600 --auto-close --no-cancel 2>/dev/null
 chmod +x ~/Applications/EmuDeck.AppImage
-~/Applications/EmuDeck.AppImage $sandbox
+
+# HACK: Make EmuDeck work when using the ARM version of SteamOS (the flavor that comes with Steam Frame, also known as DeckardOS).
+# Normally, opening EmuDeck on DeckardOS fails due to a FUSE2 error. We work around this by extracting the appimage and running it directly out of there.
+# When EmuDeck's Electron dependencies are updated to use FUSE3 for appimages, this hack should no longer be needed.
+if [ "$CPU_ARCH" == "arm" ] && [ "$linuxID" == "SteamOS" ]; then
+    ~/Applications/EmuDeck.AppImage --appimage-extract-and-run
+else
+    ~/Applications/EmuDeck.AppImage $sandbox
+fi
 exit
