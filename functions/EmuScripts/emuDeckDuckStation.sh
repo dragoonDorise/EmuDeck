@@ -149,6 +149,11 @@ DuckStation_finalize(){
 	echo "NYI"
 }
 
+DuckStation_launch_fixes(){
+	[ -f "$DuckStation_configFile" ] || return 0
+	sed -i '/^FastmemMode[[:space:]]*=[[:space:]]*MMap[[:space:]]*$/d' "$DuckStation_configFile"
+}
+
 DuckStation_IsInstalled(){
 	if [ -e "$DuckStation_emuPath" ]; then
 		echo "true"
