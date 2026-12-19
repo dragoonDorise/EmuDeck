@@ -46,7 +46,7 @@ else
 	--width 450 \
 	--title "Steam Frame special instructions" \
 	--text "Remember to exit Steam Rom Manager after adding your games or they won't appear in your library."
-	"$SRM_toolPath" $sandbox --disable-gpu --appimage-extract-and-run
+	APPIMAGE_EXTRACT_AND_RUN=1 "$SRM_toolPath" $sandbox --disable-gpu
 	
 	#We check the hash again to see if there's been any changes...
 	newShortcutsHash=$(find "$HOME/.local/share/Steam/userdata" -name "shortcuts.vdf" -exec md5sum {} + 2>/dev/null | sort | md5sum)
