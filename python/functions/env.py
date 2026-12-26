@@ -1,4 +1,4 @@
-import os, sys, subprocess, venv, importlib.util, platform
+import os, sys, subprocess, venv, importlib.util, platform, site
 from pathlib import Path
 from core.vars import *
 
@@ -77,6 +77,7 @@ def ensure_packages():
             install_pip(pip_name)
             if pip_name == "pywin32":
                 run_pywin32_postinstall()
+                site.addsitedir(venv_site)
 
 
 def generate_python_env():
