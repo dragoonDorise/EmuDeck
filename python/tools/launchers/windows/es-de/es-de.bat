@@ -1,2 +1,2 @@
 @echo off
-python "%APPDATA%\EmuDeck\backend\tools\launcher.py" "%~n0" %*
+"%APPDATA%\EmuDeck\python_virtual_env\Scripts\python.exe" "%APPDATA%\EmuDeck\backend\python\tools\launcher.py" "%~n0" %*

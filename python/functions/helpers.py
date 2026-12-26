@@ -981,9 +981,10 @@ def create_app_shortcut(name: str, display_name: Optional[str] = None, terminal:
         shell = Dispatch("WScript.Shell")
         shortcut = shell.CreateShortCut(str(dest))
 
-        cmd_exe = Path(os.environ["WINDIR"]) / "System32" / "cmd.exe"
-        shortcut.Targetpath = str(cmd_exe)
-        shortcut.Arguments = f'/d /c ""{script_path}""'
+        pythonw = Path(emudeck_folder) / "python_virtual_env" / "Scripts" / "pythonw.exe"
+        launcher = Path(emudeck_backend) / "tools" / "launcher.py"
+        shortcut.Targetpath = str(pythonw)
+        shortcut.Arguments = f'"{launcher}" {script_path.stem}'
         shortcut.WorkingDirectory = str(script_path.parent)
 
         if icon:
