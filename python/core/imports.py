@@ -28,15 +28,15 @@ from requests.exceptions import RequestsDependencyWarning
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 
-# 2. Handler para consola (stdout)
-console_handler = logging.StreamHandler(sys.stdout)
-console_handler.setLevel(logging.INFO)
-console_formatter = logging.Formatter(
-    '%(message)s',
-    datefmt='%Y-%m-%d %H:%M:%S'
-)
-console_handler.setFormatter(console_formatter)
-logger.addHandler(console_handler)
+if sys.stdout is not None:
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setLevel(logging.INFO)
+    console_formatter = logging.Formatter(
+        '%(message)s',
+        datefmt='%Y-%m-%d %H:%M:%S'
+    )
+    console_handler.setFormatter(console_formatter)
+    logger.addHandler(console_handler)
 
 # 3. Handler para fichero de log
 file_handler = logging.FileHandler(emudeck_logs/'emudeck.log', encoding='utf-8')
