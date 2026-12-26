@@ -49,14 +49,19 @@ if system.startswith("win"):
 json_settings_path = Path(emudeck_folder) / "settings.json"
 settings_sh_path = Path(emudeck_folder) / "settings.sh"
 json_to_bash_vars_path = emudeck_backend.parent / "functions" / "jsonToBashVars.sh"
+settings_ps1_path = Path(emudeck_folder) / "settings.ps1"
+json_to_ps1_path = emudeck_backend.parent / "functions" / "JSONtoPS1.ps1"
 
 def load_settings_dict() -> dict:
-    """Loads settings.json, overlaid with settings.sh while bash is the source of truth."""
+    """Loads settings.json, overlaid with settings.sh/settings.ps1 while bash/PowerShell is the source of truth."""
     data = {}
     if json_settings_path.exists():
         with open(json_settings_path, encoding='utf-8') as jf:
             data = json.load(jf)
-    if hybrid_mode:
+    if hybrid_mode and system.startswith("win"):
+        from core.settings_ps1 import overlay_settings_ps1
+        data = overlay_settings_ps1(data, settings_ps1_path, json_to_ps1_path)
+    elif hybrid_mode:
         from core.settings_sh import overlay_settings_sh
         data = overlay_settings_sh(data, settings_sh_path, json_to_bash_vars_path)
     return data

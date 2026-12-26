@@ -115,8 +115,8 @@ def write_setting_sh(settings_sh: Path, json_to_bash_vars: Path, json_key: str, 
     """Writes a json dotted key into settings.sh using the reverse mapping."""
     tokens = [int(t) if t.isdigit() else t for t in json_key.split(".")]
     variables = [var for var, path in load_mapping(json_to_bash_vars).items() if path == tokens]
-    if json_key.startswith("sh."):
-        variables = [json_key[3:]]
+    if json_key.startswith("sh_ps1."):
+        variables = [json_key.split(".", 1)[1]]
     if not variables or not settings_sh.exists():
         return False
 

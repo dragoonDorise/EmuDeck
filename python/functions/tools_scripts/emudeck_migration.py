@@ -43,18 +43,6 @@ def migration_update_paths(origin: Path, destination: Path) -> None:
     d = str(destination)
 
     set_setting("storagePath", str(destination.parent))
-    if hybrid_mode:
-        from core.settings_sh import write_setting_sh
-        for var, value in {
-            "emulationPath": d,
-            "toolsPath": f"{d}/tools",
-            "romsPath": f"{d}/roms",
-            "biosPath": f"{d}/bios",
-            "savesPath": f"{d}/saves",
-            "storagePath": f"{d}/storage",
-            "ESDEscrapData": f"{d}/tools/downloaded_media",
-        }.items():
-            write_setting_sh(settings_sh_path, json_to_bash_vars_path, f"sh.{var}", value)
 
     if system == "darwin":
         for launcher in Path("/Applications/EmuDeck").glob("*.app/Contents/MacOS/*"):

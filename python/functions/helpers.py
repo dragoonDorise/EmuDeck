@@ -1453,8 +1453,26 @@ def set_setting(key: str, value: Any) -> None:
         json.dump(data, f, ensure_ascii=False, indent=4)
         f.write("\n")
     if hybrid_mode:
-        from core.settings_sh import write_setting_sh
-        write_setting_sh(settings_sh_path, json_to_bash_vars_path, key, value)
+        if system.startswith("win"):
+            from core.settings_ps1 import write_setting_ps1 as write_legacy
+            legacy_file, legacy_mapping = settings_ps1_path, json_to_ps1_path
+        else:
+            from core.settings_sh import write_setting_sh as write_legacy
+            legacy_file, legacy_mapping = settings_sh_path, json_to_bash_vars_path
+        legacy_values = {key: value}
+        if key == "storagePath":
+            emulation = Path(value) / "Emulation"
+            legacy_values = {
+                "sh_ps1.emulationPath": str(emulation),
+                "sh_ps1.romsPath": str(emulation / "roms"),
+                "sh_ps1.toolsPath": str(emulation / "tools"),
+                "sh_ps1.biosPath": str(emulation / "bios"),
+                "sh_ps1.savesPath": str(emulation / "saves"),
+                "sh_ps1.storagePath": str(emulation / "storage"),
+                "sh_ps1.ESDEscrapData": str(emulation / "tools" / "downloaded_media"),
+            }
+        for legacy_key, legacy_value in legacy_values.items():
+            write_legacy(legacy_file, legacy_mapping, legacy_key, legacy_value)
     json_settings_path = Path(emudeck_folder) / "settings.json"
     if json_settings_path.exists():
         with open(json_settings_path, encoding='utf-8') as jf:
