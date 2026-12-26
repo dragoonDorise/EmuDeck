@@ -272,10 +272,7 @@ def _cemu_sdl_lib_candidates():
     if system == "darwin":
         return [f"{emudeck_folder}/automap/libSDL3.dylib"]
     if system.startswith("win"):
-        return [
-            f"{emus_folder}/eden-windows-msvc/SDL2.dll",
-            str(Path(emudeck_backend) / "configs" / "windows" / "yuzu" / "SDL2.dll"),
-        ]
+        return [f"{emus_folder}/cemu/SDL2.dll"]
     return []
 
 
@@ -294,6 +291,8 @@ def cemu_set_controllers():
         return
     if system == "darwin":
         download_sdl3_darwin()
+    if system.startswith("win"):
+        download_sdl2_windows("2.30.3", f"{emus_folder}/cemu/SDL2.dll")
     for candidate in _cemu_sdl_lib_candidates():
         if not Path(candidate).is_file():
             continue

@@ -1171,6 +1171,16 @@ def download_sdl3_darwin():
     finally:
         subprocess.run(["hdiutil", "detach", str(mount_point)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+def download_sdl2_windows(version, lib):
+    lib = Path(lib)
+    if lib.is_file():
+        return
+    zip_path = Path(tempfile.mkdtemp()) / "SDL2.zip"
+    if not safeDownload("SDL2", f"https://github.com/libsdl-org/SDL/releases/download/release-{version}/SDL2-{version}-win32-x64.zip", zip_path):
+        return
+    with zipfile.ZipFile(zip_path) as zf:
+        lib.write_bytes(zf.read("SDL2.dll"))
+
 def mount_dmg(archive_path):
     info = plistlib.loads(subprocess.run(["hdiutil", "imageinfo", "-plist", str(archive_path)], check=True, capture_output=True).stdout)
     if info.get("Properties", {}).get("Software License Agreement"):

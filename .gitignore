@@ -3,5 +3,4 @@
 *.log
 .nova/Configuration.json
 *.pyc
-python/**/windows/*
 *.AppImage

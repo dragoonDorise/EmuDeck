@@ -129,10 +129,7 @@ def _eden_sdl_lib_candidates():
             "/usr/lib/aarch64-linux-gnu/libSDL3.so.0",
         ]
     if system.startswith("win"):
-        return [
-            f"{emus_folder}/eden-windows-msvc/SDL2.dll",
-            str(Path(emudeck_backend) / "configs" / "windows" / "yuzu" / "SDL2.dll"),
-        ]
+        return [f"{emus_folder}/eden-windows-msvc/SDL2-automap.dll"]
     return []
 
 def eden_set_gamepads():
@@ -144,6 +141,8 @@ def eden_set_gamepads():
     tool = Path(emudeck_backend) / "tools" / "gamepads" / "eden_gamepads.py"
     if not tool.is_file():
         return
+    if system.startswith("win"):
+        download_sdl2_windows("2.32.10", f"{emus_folder}/eden-windows-msvc/SDL2-automap.dll")
     for candidate in _eden_sdl_lib_candidates():
         if not Path(candidate).is_file():
             continue
