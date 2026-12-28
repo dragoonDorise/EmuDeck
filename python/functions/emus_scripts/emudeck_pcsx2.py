@@ -32,7 +32,7 @@ def pcsx2_install():
 
     try:
         repo=get_latest_prerelease_gh("PCSX2/pcsx2",type,look_for)
-        install_emu("pcsx2", repo, type, path)
+        install_emu("pcsx2-Qt" if system == "linux" else "pcsx2", repo, type, path)
         if system == "darwin":
             pcsx2_rename_versions(emus_folder)
 
@@ -44,7 +44,7 @@ def pcsx2_uninstall():
     try:
         srm_remove_emulator_parsers("pcsx2")
         if system == "linux":
-            uninstall_emu("pcsx2", "AppImage")
+            uninstall_emu("pcsx2-Qt", "AppImage")
         if system.startswith("win"):
           uninstall_emu("pcsx2", "dir")
         if system == "darwin":
@@ -56,7 +56,7 @@ def pcsx2_uninstall():
 
 def pcsx2_is_installed():
     if system == "linux":
-        return (emus_folder / "pcsx2.AppImage").exists()
+        return (emus_folder / "pcsx2-Qt.AppImage").exists()
     if system.startswith("win"):
       return (emus_folder / "pcsx2" / "pcsx2-qt.exe").exists()
     if system == "darwin":

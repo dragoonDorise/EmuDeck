@@ -29,6 +29,7 @@ logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 
 if sys.stdout is not None:
+    sys.stdout.reconfigure(errors="replace")
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(logging.INFO)
     console_formatter = logging.Formatter(
