@@ -1218,7 +1218,7 @@ def install_dmg(name, archive_path):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(app_bundle, target, symlinks=True)
-        print(f" Copied {app_bundle.name} → {target}")
+        print(f" Copied {app_bundle.name} -> {target}")
         darwin_trust_app(target)
         return True
     finally:
@@ -1252,7 +1252,7 @@ def copy_and_set_settings_file(src: Union[str, Path],
     dst_file = dst_dir / src_path.name
     copy_with_backup(src_path, dst_file)
 
-    print(f"Copied {src_path} → {dst_file}")
+    print(f"Copied {src_path} -> {dst_file}")
     sed("EMULATIONPATH",emulation_path,dst_file)
     sed("STEAMPATH",steam_install_path,dst_file)
     ext=".sh"

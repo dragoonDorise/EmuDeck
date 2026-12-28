@@ -369,7 +369,7 @@ def trim_3ds(file_path: Path) -> None:
         trimmed_name = file_path.with_name(f"{file_path.stem}(Trimmed){file_path.suffix}")
         try:
             file_path.rename(trimmed_name)
-            print(f"Successfully trimmed {file_path.name} → {trimmed_name.name}")
+            print(f"Successfully trimmed {file_path.name} -> {trimmed_name.name}")
         except Exception as e:
             print(f"Trim succeeded but failed to rename file: {e}")
     else:
@@ -469,7 +469,7 @@ def decompress_rvz(rvz_path: Path) -> None:
 
     res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if res.returncode == 0:
-        print(f"{rvz_path.name} → {iso_path.name}")
+        print(f"{rvz_path.name} -> {iso_path.name}")
         try:
             rvz_path.unlink()
         except Exception as e:
@@ -580,7 +580,7 @@ def popup_select_folder(
 
 def compressor_folder_has_files(folder: str, exts: list[str]) -> bool:
     d = roms_path / folder
-    print(f"→ inspecting folder {d!r}")
+    print(f"-> inspecting folder {d!r}")
     if not d.is_dir():
         print("   ✖ not a directory")
         return False

@@ -8,7 +8,7 @@ def pcsx2_rename_versions(dir_path: Path) -> None:
         base = stem.split("-", 1)[0]
         new_name = f"{base}{f.suffix}"  # e.g. 'PCSX2.exe'
         new_path = f.with_name(new_name)
-        print(f"Renaming {f.name} → {new_name}")
+        print(f"Renaming {f.name} -> {new_name}")
         f.rename(new_path)
 
 def pcsx2_install():

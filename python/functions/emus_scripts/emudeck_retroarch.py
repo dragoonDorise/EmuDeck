@@ -582,7 +582,7 @@ def retroarch_backup_configs() -> None:
     if retroarch_cfg_file.is_file():
         bak = retroarch_cfg_file.with_suffix(retroarch_cfg_file.suffix + ".bak")
         shutil.copy2(retroarch_cfg_file, bak)
-        print(f"Backed up {retroarch_cfg_file} → {bak}")
+        print(f"Backed up {retroarch_cfg_file} -> {bak}")
     else:
         print(f"Warning: main config not found: {retroarch_cfg_file}")
 
@@ -598,7 +598,7 @@ def retroarch_backup_configs() -> None:
                 if path.is_file():
                     bak = path.with_suffix(path.suffix + ".bak")
                     shutil.copy2(path, bak)
-                    print(f"Backed up {path} → {bak}")
+                    print(f"Backed up {path} -> {bak}")
 
 def retroarch_set_core_opt_all():
     funcs = [

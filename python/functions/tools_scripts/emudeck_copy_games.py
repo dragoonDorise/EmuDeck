@@ -100,7 +100,7 @@ def copy_games(origin: Path) -> bool:
                 if not tgt.exists():
                     shutil.copy2(f, tgt)
 
-        popup_show_info("Copy Games", f"Imported '{folder}' → {dst_dir}")
+        popup_show_info("Copy Games", f"Imported '{folder}' -> {dst_dir}")
 
     # Copiar bios
     bios_src = origin / "bios"
@@ -112,7 +112,7 @@ def copy_games(origin: Path) -> bool:
             if not tgt.exists():
                 shutil.copy2(f, tgt)
 
-    popup_show_info("Copy BIOS", f"BIOS imported → {bios_path}")
+    popup_show_info("Copy BIOS", f"BIOS imported -> {bios_path}")
     return True
 
 
@@ -135,5 +135,5 @@ def auto_copy() -> None:
         else:
             return
 
-    # si llegamos aquí, ya hay bios → copiamos juegos
+    # si llegamos aquí, ya hay bios -> copiamos juegos
     copy_games(usb)

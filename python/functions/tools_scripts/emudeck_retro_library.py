@@ -828,7 +828,7 @@ def rl_save_image(url: str, name: str, system: str) -> Path:
             from urllib.request import urlretrieve
             urlretrieve(url, dest_path)
         except Exception as e:
-            print(f"Failed to download {url} → {dest_path}: {e}", file=sys.stderr)
+            print(f"Failed to download {url} -> {dest_path}: {e}", file=sys.stderr)
             raise
 
     return dest_path
